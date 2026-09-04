@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "app/page.tsx",
+    "pages/**/*.ts",
+    "pages/**/*.tsx",
+    "vite.pages.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "db",
+    "worker"
+  ]
+}
