@@ -308,8 +308,7 @@ export default function Home() {
 
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Help Nearby home" onClick={() => setMenuOpen(false)}>
-          <img className="brand-logo" src="./help-nearby-logo.svg" alt="" />
-          <span className="brand-wordmark">Help Nearby</span>
+          <img className="brand-lockup" src="./help-nearby-logo.svg" alt="" />
           <span className="pilot-badge">Pilot</span>
         </a>
 
@@ -329,6 +328,7 @@ export default function Home() {
           <a href="#use-cases" onClick={() => setMenuOpen(false)}>Examples</a>
           <a href="#ai-assistance" onClick={() => setMenuOpen(false)}>Matching</a>
           <a href="#safety" onClick={() => setMenuOpen(false)}>Safety</a>
+          <a href="./contact/" onClick={() => setMenuOpen(false)}>Contact</a>
           <a
             className="nav-cta"
             href="#join"
@@ -864,8 +864,7 @@ export default function Home() {
       <footer>
         <div className="footer-identity">
           <a className="brand footer-brand" href="#top">
-            <img className="brand-logo" src="./help-nearby-logo.svg" alt="" />
-            <span className="brand-wordmark">Help Nearby</span>
+            <img className="brand-lockup" src="./help-nearby-logo.svg" alt="Help Nearby" />
           </a>
           <p>Spare time, matched with simple needs nearby.</p>
         </div>
@@ -874,6 +873,7 @@ export default function Home() {
           <a href="#use-cases">Use cases</a>
           <a href="#safety">Safety</a>
           <a href="#transparency">Transparency</a>
+          <a href="./contact/">Contact</a>
         </div>
         <div className="footer-contact">
           <a href="mailto:help.nearbysg@gmail.com">help.nearbysg@gmail.com</a>

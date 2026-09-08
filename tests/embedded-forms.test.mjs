@@ -4,6 +4,8 @@ import test from "node:test";
 
 const pageUrl = new URL("../app/page.tsx", import.meta.url);
 const stylesUrl = new URL("../app/globals.css", import.meta.url);
+const contactPageUrl = new URL("../app/contact-page.tsx", import.meta.url);
+const contactHtmlUrl = new URL("../contact/index.html", import.meta.url);
 
 test("embeds the two public Google intake forms", async () => {
   const page = await readFile(pageUrl, "utf8");
@@ -94,4 +96,30 @@ test("provides persistent section navigation with a mobile menu", async () => {
   assert.match(styles, /\.site-header\s*\{[\s\S]*position: sticky/);
   assert.match(styles, /\.site-nav\[data-open="true"\][\s\S]*visibility: visible/);
   assert.match(styles, /nav\.site-nav > a/);
+});
+
+test("provides a dedicated contact page and prominent brand lockup", async () => {
+  const [page, contactPage, contactHtml, styles] = await Promise.all([
+    readFile(pageUrl, "utf8"),
+    readFile(contactPageUrl, "utf8"),
+    readFile(contactHtmlUrl, "utf8"),
+    readFile(stylesUrl, "utf8"),
+  ]);
+
+  assert.match(page, /href="\.\/contact\/"/);
+  assert.match(page, /className="brand-lockup"/);
+  assert.match(contactPage, /Let.+s talk\./);
+  assert.match(contactPage, /mailto:help\.nearbysg@gmail\.com/);
+  assert.match(contactPage, /Community partners/);
+  assert.match(contactPage, /Safety or data concern/);
+  assert.match(contactHtml, /pages\/contact\.tsx/);
+  assert.match(styles, /\.brand-lockup\s*\{[\s\S]*width:/);
+});
+
+test("uses a restrained navy, neutral, and warm-accent palette", async () => {
+  const styles = await readFile(stylesUrl, "utf8");
+
+  assert.match(styles, /--signal: #c87460/);
+  assert.match(styles, /--sage: #efede8/);
+  assert.doesNotMatch(styles, /#4f8a6b|#dcaa99|#f1dfbf/i);
 });

@@ -7,5 +7,11 @@ export default defineConfig({
   build: {
     outDir: "pages-dist",
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        home: "index.html",
+        contact: "contact/index.html",
+      },
+    },
   },
 });

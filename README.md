@@ -6,6 +6,8 @@ AI supports request structuring, safety triage, and explainable match suggestion
 
 Public website: <https://helpnearby-sg.github.io/>
 
+Contact page: <https://helpnearby-sg.github.io/contact/>
+
 Contact: <help.nearbysg@gmail.com>
 
 ## Current pilot experience
