@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const pageUrl = new URL("../app/page.tsx", import.meta.url);
+const stylesUrl = new URL("../app/globals.css", import.meta.url);
 
 test("embeds the two public Google intake forms", async () => {
   const page = await readFile(pageUrl, "utf8");
@@ -26,7 +27,7 @@ test("uses four spare-time windows and broad everyday-help positioning", async (
 
   assert.match(page, /const durations = \[10, 20, 30, 60\]/);
   assert.match(page, /spare time/i);
-  assert.match(page, /Parcel or grocery collection/i);
+  assert.match(page, /Prepaid collection/i);
   assert.match(page, /voice or video call/i);
   assert.doesNotMatch(page, /[㐀-鿿]/u);
   assert.doesNotMatch(page, /focuses only on straightforward digital assistance/i);
@@ -47,8 +48,8 @@ test("explains the complete human-reviewed pilot journey", async () => {
     assert.match(page, new RegExp(step));
   }
 
-  assert.match(page, /Same-day requests are for later[\s\S]*that day[\s\S]*Scheduled requests are submitted 24 hours to seven days[\s\S]*ahead/);
-  assert.match(page, /Nothing is dispatched automatically/);
+  assert.match(page, /Same-day requests are for later that day[\s\S]*scheduled requests are 24 hours to seven days ahead/i);
+  assert.match(page, /AI never approves volunteers[\s\S]*contacts anyone/);
 });
 
 test("labels usage examples as illustrative rather than real outcomes", async () => {
@@ -63,8 +64,8 @@ test("labels usage examples as illustrative rather than real outcomes", async ()
     assert.match(page, new RegExp(useCase));
   }
 
-  assert.match(page, /These examples show how the[\s\S]*operating model works; they are not testimonials or completed-case[\s\S]*claims/);
-  assert.match(page, /no public outcome[\s\S]*metrics have been claimed yet/i);
+  assert.match(page, /examples of the model, not testimonials/i);
+  assert.match(page, /No public outcome metrics are claimed yet/i);
 });
 
 test("publishes explainable matching and safety criteria", async () => {
@@ -75,6 +76,22 @@ test("publishes explainable matching and safety criteria", async () => {
   }
 
   assert.match(page, /AI never approves volunteers/);
-  assert.match(page, /No cash handling, banking, passwords, medication, medical care/);
+  assert.match(page, /No cash, banking, passwords, medical care/);
   assert.match(page, /Email <a href="mailto:help\.nearbysg@gmail\.com"/);
+});
+
+test("provides persistent section navigation with a mobile menu", async () => {
+  const page = await readFile(pageUrl, "utf8");
+  const styles = await readFile(stylesUrl, "utf8");
+
+  assert.match(page, /className="site-header"/);
+  assert.match(page, /className="menu-toggle"/);
+  assert.match(page, /aria-expanded=\{menuOpen\}/);
+  assert.match(page, /id="site-navigation"/);
+  for (const target of ["how-it-works", "use-cases", "ai-assistance", "safety", "join"]) {
+    assert.match(page, new RegExp(`href="#${target}"`));
+  }
+  assert.match(styles, /\.site-header\s*\{[\s\S]*position: sticky/);
+  assert.match(styles, /\.site-nav\[data-open="true"\][\s\S]*visibility: visible/);
+  assert.match(styles, /nav\.site-nav > a/);
 });
