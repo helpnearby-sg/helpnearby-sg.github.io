@@ -6,6 +6,9 @@ const pageUrl = new URL("../app/page.tsx", import.meta.url);
 const stylesUrl = new URL("../app/globals.css", import.meta.url);
 const contactPageUrl = new URL("../app/contact-page.tsx", import.meta.url);
 const contactHtmlUrl = new URL("../contact/index.html", import.meta.url);
+const storiesPageUrl = new URL("../app/stories-page.tsx", import.meta.url);
+const storiesHtmlUrl = new URL("../stories/index.html", import.meta.url);
+const pagesConfigUrl = new URL("../vite.pages.config.ts", import.meta.url);
 
 test("embeds the two public Google intake forms", async () => {
   const page = await readFile(pageUrl, "utf8");
@@ -90,9 +93,10 @@ test("provides persistent section navigation with a mobile menu", async () => {
   assert.match(page, /className="menu-toggle"/);
   assert.match(page, /aria-expanded=\{menuOpen\}/);
   assert.match(page, /id="site-navigation"/);
-  for (const target of ["how-it-works", "use-cases", "ai-assistance", "safety", "join"]) {
+  for (const target of ["how-it-works", "ai-assistance", "safety", "join"]) {
     assert.match(page, new RegExp(`href="#${target}"`));
   }
+  assert.match(page, /href="\.\/stories\/"/);
   assert.match(styles, /\.site-header\s*\{[\s\S]*position: sticky/);
   assert.match(styles, /\.site-nav\[data-open="true"\][\s\S]*visibility: visible/);
   assert.match(styles, /nav\.site-nav > a/);
@@ -122,4 +126,43 @@ test("uses a restrained navy, neutral, and warm-accent palette", async () => {
   assert.match(styles, /--signal: #c87460/);
   assert.match(styles, /--sage: #efede8/);
   assert.doesNotMatch(styles, /#4f8a6b|#dcaa99|#f1dfbf/i);
+});
+
+test("adapts the pilot to familiar Singapore neighbourhood contexts", async () => {
+  const [page, contactPage] = await Promise.all([
+    readFile(pageUrl, "utf8"),
+    readFile(contactPageUrl, "utf8"),
+  ]);
+
+  assert.match(page, /Built for Singapore neighbourhoods/i);
+  assert.match(page, /Community Clubs, resident networks, schools, libraries/i);
+  assert.match(page, /HDB or community space/i);
+  assert.match(page, /Tampines · common area/i);
+  assert.match(contactPage, /early Singapore pilot/i);
+});
+
+test("publishes a clearly disclosed illustrative stories page", async () => {
+  const [page, storiesPage, storiesHtml, pagesConfig] = await Promise.all([
+    readFile(pageUrl, "utf8"),
+    readFile(storiesPageUrl, "utf8"),
+    readFile(storiesHtmlUrl, "utf8"),
+    readFile(pagesConfigUrl, "utf8"),
+  ]);
+
+  assert.match(page, /href="\.\/stories\/"/);
+  assert.match(storiesPage, /Illustrative composite scenarios/);
+  assert.match(storiesPage, /not real participants or completed Help Nearby cases/i);
+  for (const title of [
+    "A clearer screen before lunch",
+    "A parcel collected on the way home",
+    "A small grocery order brought nearby",
+    "Patient device setup at the library",
+  ]) {
+    assert.match(storiesPage, new RegExp(title));
+  }
+  for (const place of ["Queenstown", "Tampines", "Toa Payoh", "Bedok"]) {
+    assert.match(storiesPage, new RegExp(place));
+  }
+  assert.match(storiesHtml, /pages\/stories\.tsx/);
+  assert.match(pagesConfig, /stories: "stories\/index\.html"/);
 });

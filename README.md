@@ -8,6 +8,8 @@ Public website: <https://helpnearby-sg.github.io/>
 
 Contact page: <https://helpnearby-sg.github.io/contact/>
 
+Illustrative stories: <https://helpnearby-sg.github.io/stories/>
+
 Contact: <help.nearbysg@gmail.com>
 
 ## Current pilot experience
@@ -19,7 +21,7 @@ Contact: <help.nearbysg@gmail.com>
 - Google Forms intake with private Google Sheets operations
 - Clear safety boundaries, privacy guidance, and outcome measures
 
-The use cases on the public site are explicitly illustrative. No participation numbers, completed-case claims, or testimonials are published before evidence exists.
+The use cases on the public site are explicitly labelled as illustrative composite scenarios. They are not real participants or completed Help Nearby cases. No participation numbers, completed-case claims, or testimonials are published before evidence exists.
 
 ## Operations and governance
 

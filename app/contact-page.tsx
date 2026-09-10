@@ -62,6 +62,7 @@ export default function ContactPage() {
         </a>
         <nav className="contact-nav" aria-label="Contact page navigation">
           <a href="../">Home</a>
+          <a href="../stories/">Stories</a>
           <a href="../#how-it-works">How it works</a>
           <a href="../#safety">Safety</a>
           <a className="nav-cta" href="../#join">Take part <ContactIcon name="arrow" /></a>
@@ -133,7 +134,7 @@ export default function ContactPage() {
         </div>
         <div className="footer-links">
           <a href="../">Home</a>
-          <a href="../#use-cases">Examples</a>
+          <a href="../stories/">Stories</a>
           <a href="../#transparency">Transparency</a>
         </div>
         <div className="footer-contact">

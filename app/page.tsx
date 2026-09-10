@@ -49,7 +49,7 @@ const useCases: UseCase[] = [
     shortTitle: "Screen guidance",
     duration: 10,
     format: "Voice or video call",
-    area: "Remote",
+    area: "Queenstown · by call",
     icon: "device",
     request: "A resident wants help understanding a public-service screen.",
     match: "A reviewed digital guide has ten minutes available by call.",
@@ -63,7 +63,7 @@ const useCases: UseCase[] = [
     shortTitle: "Parcel collection",
     duration: 20,
     format: "Nearby common area",
-    area: "Same neighbourhood",
+    area: "Tampines · common area",
     icon: "parcel",
     request: "A resident needs a prepaid parcel collected nearby.",
     match: "A reviewed volunteer nearby has twenty minutes for collections.",
@@ -77,7 +77,7 @@ const useCases: UseCase[] = [
     shortTitle: "Grocery collection",
     duration: 30,
     format: "Nearby common area",
-    area: "Same neighbourhood",
+    area: "Toa Payoh · common area",
     icon: "people",
     request: "A resident needs a small prepaid grocery order collected.",
     match: "A nearby volunteer has thirty minutes for a light errand.",
@@ -91,7 +91,7 @@ const useCases: UseCase[] = [
     shortTitle: "Device setup",
     duration: 60,
     format: "Call or common area",
-    area: "Flexible",
+    area: "Bedok · library or by call",
     icon: "phone",
     request: "A resident wants patient help setting up an everyday digital service.",
     match: "A reviewed volunteer with relevant experience has an hour.",
@@ -325,7 +325,7 @@ export default function Home() {
 
         <nav id="site-navigation" className="site-nav" aria-label="Main navigation" data-open={menuOpen}>
           <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
-          <a href="#use-cases" onClick={() => setMenuOpen(false)}>Examples</a>
+          <a href="./stories/" onClick={() => setMenuOpen(false)}>Stories</a>
           <a href="#ai-assistance" onClick={() => setMenuOpen(false)}>Matching</a>
           <a href="#safety" onClick={() => setMenuOpen(false)}>Safety</a>
           <a href="./contact/" onClick={() => setMenuOpen(false)}>Contact</a>
@@ -344,7 +344,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hero-location">
               <span className="status-dot" aria-hidden="true" />
-              Singapore pilot · now welcoming participants
+              Built for Singapore neighbourhoods · pilot now open
             </p>
             <h1>
               Small moments.
@@ -392,7 +392,7 @@ export default function Home() {
               </span>
             </div>
             <div className="board-meta">
-              <span>Tuesday · common area</span>
+              <span>Tampines · common area</span>
               <span>Window 20 min</span>
             </div>
             <article className="board-row request-row">
@@ -500,7 +500,7 @@ export default function Home() {
               <h2>What a useful match can look like.</h2>
             </div>
             <p>
-              Four illustrative journeys—examples of the model, not testimonials.
+              Four local, illustrative journeys—examples of the model, not testimonials.
             </p>
           </div>
 
@@ -834,12 +834,12 @@ export default function Home() {
           </div>
           <div>
             <p>
-              We welcome community partners who know local residents and want to
-              test this carefully with us.
+              We welcome Community Clubs, resident networks, schools, libraries,
+              and community organisations interested in testing a careful local pilot.
             </p>
             <div className="partner-needs">
               <span>Resident referrals</span>
-              <span>Familiar shared space</span>
+              <span>HDB or community space</span>
               <span>Feedback loop</span>
             </div>
             <a className="button partner-button" href="mailto:help.nearbysg@gmail.com">
@@ -870,7 +870,7 @@ export default function Home() {
         </div>
         <div className="footer-links">
           <a href="#how-it-works">How it works</a>
-          <a href="#use-cases">Use cases</a>
+          <a href="./stories/">Stories</a>
           <a href="#safety">Safety</a>
           <a href="#transparency">Transparency</a>
           <a href="./contact/">Contact</a>

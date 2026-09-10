@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         home: "index.html",
         contact: "contact/index.html",
+        stories: "stories/index.html",
       },
     },
   },
