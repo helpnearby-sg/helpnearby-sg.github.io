@@ -39,7 +39,7 @@ const contactOptions = [
   {
     icon: "people" as const,
     label: "Community partners",
-    copy: "Explore a careful neighbourhood pilot with your organisation or community.",
+    copy: "Bring Help Nearby to your neighbourhood, school, or community organisation.",
     subject: "Help Nearby community partnership",
   },
   {
@@ -75,8 +75,8 @@ export default function ContactPage() {
             <p className="contact-eyebrow"><span className="status-dot" aria-hidden="true" /> We would be glad to hear from you</p>
             <h1>Let’s talk.</h1>
             <p>
-              Help Nearby is an early Singapore pilot. Questions, thoughtful
-              feedback, and community introductions all help us build it carefully.
+              Help Nearby is a Singapore pilot connecting spare time with
+              everyday community needs. Get in touch to ask a question or take part.
             </p>
           </div>
           <div className="contact-email-card">
@@ -84,7 +84,7 @@ export default function ContactPage() {
             <div>
               <span>Email our pilot team</span>
               <a href="mailto:help.nearbysg@gmail.com">help.nearbysg@gmail.com</a>
-              <p>We read every message. As a small pilot team, replies may take a few working days.</p>
+              <p>For pilot enquiries, volunteer questions, and community partnerships.</p>
             </div>
           </div>
         </section>
@@ -92,7 +92,7 @@ export default function ContactPage() {
         <section className="contact-options" aria-labelledby="contact-options-title">
           <div className="contact-section-heading">
             <h2 id="contact-options-title">How can we help?</h2>
-            <p>Choose a subject so your message reaches the right conversation.</p>
+            <p>Tell us what you have in mind.</p>
           </div>
           <div className="contact-option-grid">
             {contactOptions.map((option) => (
@@ -120,8 +120,7 @@ export default function ContactPage() {
         </section>
 
         <p className="contact-safety-note">
-          Help Nearby is not an emergency service. For urgent or emergency help,
-          contact the appropriate local emergency service.
+          For emergencies, contact the appropriate local emergency service.
         </p>
       </div>
 

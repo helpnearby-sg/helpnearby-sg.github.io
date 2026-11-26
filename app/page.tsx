@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- Static GitHub Pages build uses public SVG assets. */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type IconName =
   | "arrow"
@@ -55,7 +55,7 @@ const useCases: UseCase[] = [
     match: "A reviewed digital guide has ten minutes available by call.",
     help: "They explain the options; the resident chooses what to do.",
     reasons: ["10-minute window", "Call available", "Digital guidance fit"],
-    boundary: "No passwords, banking details, or remote access to the resident’s device.",
+    boundary: "The resident controls their device and keeps account details private.",
   },
   {
     id: "parcel",
@@ -69,7 +69,7 @@ const useCases: UseCase[] = [
     match: "A reviewed volunteer nearby has twenty minutes for collections.",
     help: "They meet at the agreed common area for the handoff.",
     reasons: ["20-minute window", "Area matches", "Collection task fit"],
-    boundary: "The volunteer never advances money, enters a private home, or handles account details.",
+    boundary: "The parcel is prepaid and handed over at an agreed common area.",
   },
   {
     id: "groceries",
@@ -83,7 +83,7 @@ const useCases: UseCase[] = [
     match: "A nearby volunteer has thirty minutes for a light errand.",
     help: "They collect the order and meet in the agreed shared space.",
     reasons: ["30-minute window", "Nearby route", "Light errand fit"],
-    boundary: "Only small prepaid orders are suitable. No cash, heavy lifting, or transport is involved.",
+    boundary: "A light, prepaid order and a nearby handoff keep the task manageable.",
   },
   {
     id: "setup",
@@ -97,7 +97,7 @@ const useCases: UseCase[] = [
     match: "A reviewed volunteer with relevant experience has an hour.",
     help: "They work at the resident’s pace and finish with a simple recap.",
     reasons: ["60-minute window", "Format flexible", "Relevant experience"],
-    boundary: "The resident controls the device throughout and does not share passwords or private information.",
+    boundary: "The resident controls the device and enters any private details themselves.",
   },
 ];
 
@@ -274,6 +274,12 @@ export default function Home() {
   const [formRole, setFormRole] = useState<FormRole>("resident");
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("role") === "volunteer") {
+      setFormRole("volunteer");
+    }
+  }, []);
+
   const selectedCase =
     useCases.find((useCase) => useCase.id === selectedCaseId) ?? useCases[0];
 
@@ -352,8 +358,8 @@ export default function Home() {
               <span>Useful help.</span>
             </h1>
             <p className="hero-lede">
-              A thoughtful pilot matching small everyday needs with reviewed
-              volunteers who have 10, 20, 30, or 60 minutes.
+              Help Nearby connects everyday community needs with volunteers
+              who have 10, 20, 30, or 60 minutes to spare.
             </p>
             <div className="hero-actions">
               <a
@@ -425,7 +431,7 @@ export default function Home() {
               </span>
             </article>
             <p className="example-disclosure">
-              Illustrative scenario only. No personal data is shown.
+              Example scenario
             </p>
           </div>
         </section>
@@ -442,7 +448,7 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <p className="signal-caption">No fixed shifts. Choose what fits.</p>
+          <p className="signal-caption">Choose a window that fits your day.</p>
         </section>
 
         <section className="section journey-section" id="how-it-works">
@@ -451,7 +457,7 @@ export default function Home() {
               <h2>From one request to a completed handoff.</h2>
             </div>
             <p>
-              AI helps organise and compare. A person reviews every decision.
+              Share a task. Find a suitable volunteer. Confirm the details together.
             </p>
           </div>
 
@@ -488,8 +494,7 @@ export default function Home() {
             <LineIcon name="clock" />
             <p>
               <strong>Two queues.</strong> Same-day requests are for later that day;
-              scheduled requests are 24 hours to seven days ahead. Non-emergency,
-              with no guaranteed match.
+              scheduled requests are 24 hours to seven days ahead.
             </p>
           </div>
         </section>
@@ -500,7 +505,7 @@ export default function Home() {
               <h2>What a useful match can look like.</h2>
             </div>
             <p>
-              Four local, illustrative journeys—examples of the model, not testimonials.
+              Explore four example tasks around Singapore.
             </p>
           </div>
 
@@ -596,14 +601,14 @@ export default function Home() {
               <em>People make the call.</em>
             </h2>
             <p>
-              The agent structures requests, flags unsuitable tasks, and explains
-              suitable matches. A coordinator makes every decision.
+              We’re developing an AI agent to organise requests and suggest
+              volunteers by task, time, and location.
             </p>
             <p className="agent-rule">
               <span className="signal-mark" aria-hidden="true" />
               <span>
-                <strong>Human-in-the-loop.</strong> AI never approves volunteers,
-                promises a match, or contacts anyone.
+                <strong>During the pilot,</strong> our coordinator reviews requests,
+                contacts volunteers, and confirms each match.
               </span>
             </p>
           </div>
@@ -640,9 +645,8 @@ export default function Home() {
                 <LineIcon name="shield" />
               </span>
               <p>
-                <strong>Clear boundaries keep the pilot safe.</strong>
-                No cash, banking, passwords, medical care, transport, heavy
-                lifting, personal care, or emergencies.
+                <strong>Small tasks, shared spaces.</strong>
+                Choose a light errand, practical guidance, or a short call.
               </p>
             </div>
           </div>
@@ -654,7 +658,7 @@ export default function Home() {
             </article>
             <article>
               <span className="task-symbol"><LineIcon name="people" /></span>
-              <div><h3>Simple shopping</h3><p>Small prepaid purchases, with no volunteer cash handling.</p></div>
+              <div><h3>Simple shopping</h3><p>Collect small purchases paid for by the resident.</p></div>
             </article>
             <article>
               <span className="task-symbol"><LineIcon name="device" /></span>
@@ -662,7 +666,7 @@ export default function Home() {
             </article>
             <article>
               <span className="task-symbol"><LineIcon name="clock" /></span>
-              <div><h3>Practical help</h3><p>Other short, non-urgent needs within the pilot boundaries.</p></div>
+              <div><h3>Practical help</h3><p>A little guidance or a light errand close to home.</p></div>
             </article>
           </div>
         </section>
@@ -672,8 +676,7 @@ export default function Home() {
             <div className="time-card-copy">
               <h2>Your spare time is enough.</h2>
               <p>
-                No shifts or long-term commitment. Offer only the time and help
-                that feel right for you.
+                Offer a spare moment and choose a task that fits your day.
               </p>
               <a
                 className="text-link light-link"
@@ -715,17 +718,17 @@ export default function Home() {
         <section className="section safety-section" id="safety">
           <div className="section-heading split-heading">
             <div>
-              <h2>Small, clear boundaries help everyone feel comfortable.</h2>
+              <h2>Helping with care.</h2>
             </div>
             <p>
-              Clear scope, minimal data, shared spaces, and visible human decisions.
+              Reviewed volunteers, familiar meeting places, and a coordinator to contact.
             </p>
           </div>
 
           <div className="safety-list">
             <article><span><LineIcon name="shield" /></span><div><h3>Reviewed adults</h3><p>Volunteers are 18+ and complete a basic review.</p></div></article>
-            <article><span><LineIcon name="pin" /></span><div><h3>Shared spaces</h3><p>Meet in familiar common areas, not private homes.</p></div></article>
-            <article><span><LineIcon name="clock" /></span><div><h3>No guarantee</h3><p>Every match depends on suitability and availability.</p></div></article>
+            <article><span><LineIcon name="pin" /></span><div><h3>Shared spaces</h3><p>Meet in an agreed HDB common area or public community space.</p></div></article>
+            <article><span><LineIcon name="clock" /></span><div><h3>Confirmed together</h3><p>Agree on the task, time, and meeting place before helping.</p></div></article>
             <article><span><LineIcon name="phone" /></span><div><h3>Stay in control</h3><p>Residents control their device and private information.</p></div></article>
           </div>
 
@@ -733,12 +736,12 @@ export default function Home() {
             <div>
               <LineIcon name="form" />
               <h3>Data used for coordination</h3>
-              <p>Responses are used only to review, contact, and coordinate.</p>
+              <p>Your responses help our coordinator review the task and arrange a match.</p>
             </div>
             <div>
               <LineIcon name="shield" />
-              <h3>Share only what is needed</h3>
-              <p>Never submit passwords, bank details, or medical information.</p>
+              <h3>Your information stays yours</h3>
+              <p>Keep passwords, bank details, and medical information private.</p>
             </div>
             <div>
               <LineIcon name="people" />
@@ -750,10 +753,10 @@ export default function Home() {
 
         <section className="section accountability-section" id="transparency">
           <div className="section-heading split-heading">
-            <div><h2>A pilot should show its work.</h2></div>
+            <div><h2>What we’re learning.</h2></div>
             <p>
-              We will publish real evidence as the pilot learns—never invented
-              numbers or testimonials.
+              Each request helps us understand what neighbours need and how
+              volunteering can fit into everyday life.
             </p>
           </div>
           <div className="measure-grid">
@@ -767,7 +770,7 @@ export default function Home() {
           </div>
           <p className="evidence-note">
             <span className="status-dot" aria-hidden="true" />
-            Pilot intake is open. No public outcome metrics are claimed yet.
+            We’ll share updates as the pilot grows.
           </p>
         </section>
 
@@ -775,7 +778,7 @@ export default function Home() {
           <div className="section-heading split-heading">
             <div><h2>Choose how you want to take part.</h2></div>
             <p>
-              Both forms are open. Every submission starts with a human review.
+              Tell us what you need or when you’re free. Our coordinator will follow up.
             </p>
           </div>
 
@@ -806,9 +809,9 @@ export default function Home() {
               <h3>{activeForm.title}</h3>
               <p>{activeForm.copy}</p>
               <ul>
-                <li><LineIcon name="check" /> Reviewed by a person</li>
-                <li><LineIcon name="check" /> Non-emergency pilot</li>
-                <li><LineIcon name="check" /> No match is guaranteed</li>
+                <li><LineIcon name="check" /> Free to take part</li>
+                <li><LineIcon name="check" /> By call or nearby</li>
+                <li><LineIcon name="check" /> Personal follow-up</li>
               </ul>
               <a href={activeForm.externalUrl} target="_blank" rel="noreferrer">
                 Open the form in a new tab <LineIcon name="arrow" />
@@ -835,7 +838,7 @@ export default function Home() {
           <div>
             <p>
               We welcome Community Clubs, resident networks, schools, libraries,
-              and community organisations interested in testing a careful local pilot.
+              and community organisations to help shape the pilot with us.
             </p>
             <div className="partner-needs">
               <span>Resident referrals</span>
@@ -853,10 +856,10 @@ export default function Home() {
             <h2>Before you take part</h2>
           </div>
           <div className="faq-list">
-            <details><summary>What happens after I submit?<span aria-hidden="true">+</span></summary><p>A coordinator reviews it and follows up if it fits the pilot. A match is not guaranteed.</p></details>
-            <details><summary>Is Help Nearby an emergency service?<span aria-hidden="true">+</span></summary><p>No. Help Nearby is only for simple, non-urgent everyday requests. For emergencies, contact the appropriate emergency service.</p></details>
+            <details><summary>What happens after I submit?<span aria-hidden="true">+</span></summary><p>Our coordinator reviews your details and contacts you by phone or email to discuss the next step. Matching depends on volunteer availability in your area.</p></details>
+            <details><summary>Which tasks are outside the pilot?<span aria-hidden="true">+</span></summary><p>Cash handling, banking, passwords, medication, medical or personal care, transport, heavy lifting, private-home visits, and emergencies are outside the pilot. For emergencies, contact the appropriate emergency service.</p></details>
             <details><summary>Can help happen by call?<span aria-hidden="true">+</span></summary><p>Yes. Voice or video may suit some tasks. You stay in control of your device and information.</p></details>
-            <details><summary>Does it cost anything?<span aria-hidden="true">+</span></summary><p>No. The pilot is free for residents, and volunteers are not paid or tipped.</p></details>
+            <details><summary>Does it cost anything?<span aria-hidden="true">+</span></summary><p>Help Nearby is free to use. Residents prepay any purchases; volunteers give their time freely.</p></details>
           </div>
         </section>
       </div>

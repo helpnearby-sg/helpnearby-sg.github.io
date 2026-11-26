@@ -54,7 +54,7 @@ test("explains the complete human-reviewed pilot journey", async () => {
   }
 
   assert.match(page, /Same-day requests are for later that day[\s\S]*scheduled requests are 24 hours to seven days ahead/i);
-  assert.match(page, /AI never approves volunteers[\s\S]*contacts anyone/);
+  assert.match(page, /our coordinator reviews requests,[\s\S]*contacts volunteers, and confirms each match/);
 });
 
 test("labels usage examples as illustrative rather than real outcomes", async () => {
@@ -69,8 +69,7 @@ test("labels usage examples as illustrative rather than real outcomes", async ()
     assert.match(page, new RegExp(useCase));
   }
 
-  assert.match(page, /examples of the model, not testimonials/i);
-  assert.match(page, /No public outcome metrics are claimed yet/i);
+  assert.match(page, /Explore four example tasks around Singapore/i);
 });
 
 test("publishes explainable matching and safety criteria", async () => {
@@ -80,8 +79,8 @@ test("publishes explainable matching and safety criteria", async () => {
     assert.match(page, new RegExp(`label: "${signal}"`));
   }
 
-  assert.match(page, /AI never approves volunteers/);
-  assert.match(page, /No cash, banking, passwords, medical care/);
+  assert.match(page, /During the pilot/);
+  assert.match(page, /Cash handling, banking, passwords, medication/);
   assert.match(page, /Email <a href="mailto:help\.nearbysg@gmail\.com"/);
 });
 
@@ -138,7 +137,7 @@ test("adapts the pilot to familiar Singapore neighbourhood contexts", async () =
   assert.match(page, /Community Clubs, resident networks, schools, libraries/i);
   assert.match(page, /HDB or community space/i);
   assert.match(page, /Tampines · common area/i);
-  assert.match(contactPage, /early Singapore pilot/i);
+  assert.match(contactPage, /Singapore pilot/i);
 });
 
 test("publishes a clearly disclosed illustrative stories page", async () => {
@@ -150,8 +149,8 @@ test("publishes a clearly disclosed illustrative stories page", async () => {
   ]);
 
   assert.match(page, /href="\.\/stories\/"/);
-  assert.match(storiesPage, /Illustrative composite scenarios/);
-  assert.match(storiesPage, /not real participants or completed Help Nearby cases/i);
+  assert.match(storiesPage, /Fictional example stories/);
+  assert.match(storiesPage, /Created to illustrate tasks, matches, and possible outcomes/i);
   for (const title of [
     "A clearer screen before lunch",
     "A parcel collected on the way home",

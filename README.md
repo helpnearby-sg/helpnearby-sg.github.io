@@ -2,7 +2,7 @@
 
 Help Nearby is a Singapore non-profit pilot that matches small windows of spare time with simple community needs. Residents can request non-emergency everyday help, while reviewed volunteers offer 10, 20, 30, or 60 minutes by call or in a nearby common area.
 
-AI supports request structuring, safety triage, and explainable match suggestions. A human coordinator reviews every request and decides whether to contact a volunteer. The pilot is free, does not guarantee fulfilment, and does not provide emergency response.
+We are developing an AI agent for request structuring and match suggestions. During the pilot, a human coordinator reviews requests, contacts volunteers, and confirms matches. Participation is free.
 
 Public website: <https://helpnearby-sg.github.io/>
 
