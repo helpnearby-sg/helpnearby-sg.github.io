@@ -119,11 +119,11 @@ test("provides a dedicated contact page and prominent brand lockup", async () =>
   assert.match(styles, /\.brand-lockup\s*\{[\s\S]*width:/);
 });
 
-test("uses a restrained navy, neutral, and warm-accent palette", async () => {
+test("uses a warm Morandi palette", async () => {
   const styles = await readFile(stylesUrl, "utf8");
 
-  assert.match(styles, /--signal: #c87460/);
-  assert.match(styles, /--sage: #efede8/);
+  assert.match(styles, /--signal: #b8897b/);
+  assert.match(styles, /--sage: #e9dfd5/);
   assert.doesNotMatch(styles, /#4f8a6b|#dcaa99|#f1dfbf/i);
 });
 

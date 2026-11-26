@@ -379,7 +379,7 @@ export default function Home() {
             </div>
             <p className="hero-note">
               <span className="signal-mark" aria-hidden="true" />
-              By call or nearby · free to use · human-reviewed
+              By call or nearby · free to use
             </p>
           </div>
 
@@ -394,7 +394,7 @@ export default function Home() {
                 </h2>
               </div>
               <span className="board-status">
-                <i aria-hidden="true" /> Human reviewed
+                <i aria-hidden="true" /> Example
               </span>
             </div>
             <div className="board-meta">
@@ -586,7 +586,7 @@ export default function Home() {
                 </div>
                 <p>
                   <LineIcon name="shield" />
-                  <span><strong>Safety boundary</strong>{selectedCase.boundary}</span>
+                  <span><strong>The practical details</strong>{selectedCase.boundary}</span>
                 </p>
               </div>
             </article>
@@ -729,7 +729,7 @@ export default function Home() {
             <article><span><LineIcon name="shield" /></span><div><h3>Reviewed adults</h3><p>Volunteers are 18+ and complete a basic review.</p></div></article>
             <article><span><LineIcon name="pin" /></span><div><h3>Shared spaces</h3><p>Meet in an agreed HDB common area or public community space.</p></div></article>
             <article><span><LineIcon name="clock" /></span><div><h3>Confirmed together</h3><p>Agree on the task, time, and meeting place before helping.</p></div></article>
-            <article><span><LineIcon name="phone" /></span><div><h3>Stay in control</h3><p>Residents control their device and private information.</p></div></article>
+            <article><span><LineIcon name="phone" /></span><div><h3>At your pace</h3><p>Ask questions, practise the steps, and take your time.</p></div></article>
           </div>
 
           <div className="privacy-panel">
@@ -740,7 +740,7 @@ export default function Home() {
             </div>
             <div>
               <LineIcon name="shield" />
-              <h3>Your information stays yours</h3>
+              <h3>Your details</h3>
               <p>Keep passwords, bank details, and medical information private.</p>
             </div>
             <div>
@@ -856,9 +856,9 @@ export default function Home() {
             <h2>Before you take part</h2>
           </div>
           <div className="faq-list">
-            <details><summary>What happens after I submit?<span aria-hidden="true">+</span></summary><p>Our coordinator reviews your details and contacts you by phone or email to discuss the next step. Matching depends on volunteer availability in your area.</p></details>
+            <details><summary>What happens after I submit?<span aria-hidden="true">+</span></summary><p>Our coordinator contacts you by phone or email to discuss your task, timing, and nearby volunteers.</p></details>
             <details><summary>Which tasks are outside the pilot?<span aria-hidden="true">+</span></summary><p>Cash handling, banking, passwords, medication, medical or personal care, transport, heavy lifting, private-home visits, and emergencies are outside the pilot. For emergencies, contact the appropriate emergency service.</p></details>
-            <details><summary>Can help happen by call?<span aria-hidden="true">+</span></summary><p>Yes. Voice or video may suit some tasks. You stay in control of your device and information.</p></details>
+            <details><summary>Can help happen by call?<span aria-hidden="true">+</span></summary><p>Yes. Choose voice or video for a quick explanation or step-by-step guidance.</p></details>
             <details><summary>Does it cost anything?<span aria-hidden="true">+</span></summary><p>Help Nearby is free to use. Residents prepay any purchases; volunteers give their time freely.</p></details>
           </div>
         </section>
